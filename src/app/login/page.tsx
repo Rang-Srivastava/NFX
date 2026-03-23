@@ -130,6 +130,12 @@ export default function LoginPage() {
               </Button>
             </form>
           </Form>
+          <div className="mt-4 text-center text-sm text-muted-foreground">
+            Don't have an account?{' '}
+            <Link href="/signup" className="underline text-primary">
+              Create one
+            </Link>
+          </div>
           <div className="mt-4 text-center text-sm">
             <p className="text-muted-foreground">Demo Accounts:</p>
             <div className="mt-2 flex justify-center gap-2">
