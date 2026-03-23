@@ -11,6 +11,7 @@ import {
   FilePlus,
   LayoutDashboard,
   User as UserIcon,
+  ClipboardCheck,
 } from 'lucide-react';
 import { useAuth } from '@/hooks/use-auth';
 
@@ -39,6 +40,12 @@ export function MainNav() {
       label: 'New Policy',
       icon: FilePlus,
       active: pathname === '/create-policy',
+    },
+    {
+      href: '/acknowledgements',
+      label: 'Acknowledgements',
+      icon: ClipboardCheck,
+      active: pathname === '/acknowledgements',
     },
   ];
 
