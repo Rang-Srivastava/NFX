@@ -3,6 +3,7 @@ export interface User {
   email: string;
   role: 'HR' | 'Employee';
   name: string;
+  lastLogin?: string;
 }
 
 export interface Policy {

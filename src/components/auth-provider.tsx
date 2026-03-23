@@ -2,6 +2,7 @@
 import { createContext, useState, useEffect, ReactNode } from 'react';
 import { User } from '@/lib/types';
 import { db } from '@/lib/db';
+import { formatISO } from 'date-fns';
 
 interface AuthContextType {
   user: User | null;
@@ -37,12 +38,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     // Simulate an API call
     return new Promise((resolve) => {
       setTimeout(() => {
-        const foundUser = db.users.find((u) => u.email === email);
-        if (foundUser) {
-          setUser(foundUser);
-          sessionStorage.setItem('user', JSON.stringify(foundUser));
+        const userIndex = db.users.findIndex((u) => u.email === email);
+        if (userIndex !== -1) {
+          const foundUser = db.users[userIndex];
+          // Update last login time
+          const loggedInUser: User = { ...foundUser, lastLogin: formatISO(new Date()) };
+          db.users[userIndex] = loggedInUser;
+          
+          setUser(loggedInUser);
+          sessionStorage.setItem('user', JSON.stringify(loggedInUser));
           setLoading(false);
-          resolve(foundUser);
+          resolve(loggedInUser);
         } else {
           setLoading(false);
           resolve(null);

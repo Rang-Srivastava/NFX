@@ -1,11 +1,11 @@
 import { User, Policy, Acknowledgment } from '@/lib/types';
-import { formatISO } from 'date-fns';
+import { formatISO, subDays } from 'date-fns';
 
 let users: User[] = [
-  { id: '1', email: 'hr@compli.track', name: 'Alex HR', role: 'HR' },
-  { id: '2', email: 'xtz@nickelfox.com', name: 'Nickel Fox', role: 'Employee' },
-  { id: '3', email: 'manager@compli.track', name: 'Taylor Manager', role: 'Employee' },
-  { id: '4', email: 'dev@compli.track', name: 'Jordan Developer', role: 'Employee' },
+  { id: '1', email: 'hr@compli.track', name: 'Alex HR', role: 'HR', lastLogin: formatISO(subDays(new Date(), 2)) },
+  { id: '2', email: 'xtz@nickelfox.com', name: 'Nickel Fox', role: 'Employee', lastLogin: formatISO(subDays(new Date(), 1)) },
+  { id: '3', email: 'manager@compli.track', name: 'Taylor Manager', role: 'Employee', lastLogin: formatISO(subDays(new Date(), 5)) },
+  { id: '4', email: 'dev@compli.track', name: 'Jordan Developer', role: 'Employee', lastLogin: formatISO(subDays(new Date(), 10)) },
 ];
 
 let policies: Policy[] = [
