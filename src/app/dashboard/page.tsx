@@ -93,29 +93,35 @@ export default function Dashboard() {
                     <TableHeader>
                         <TableRow>
                             <TableHead>Title</TableHead>
-                            <TableHead className="hidden md:table-cell">Description</TableHead>
+                            <TableHead className="hidden md:table-cell">Version</TableHead>
+                            <TableHead className="hidden md:table-cell">Acknowledgments</TableHead>
                             <TableHead className="hidden sm:table-cell">Effective Date</TableHead>
                             <TableHead className="text-right">Actions</TableHead>
                         </TableRow>
                     </TableHeader>
                     <TableBody>
-                        {policies.map((policy: Policy) => (
-                            <TableRow key={policy.id}>
-                                <TableCell>
-                                    <div className="font-medium">{policy.title}</div>
-                                </TableCell>
-                                <TableCell className="hidden md:table-cell truncate max-w-xs">{policy.description}</TableCell>
-                                <TableCell className="hidden sm:table-cell">{format(new Date(policy.effectiveDate), 'PPP')}</TableCell>
-                                <TableCell className="text-right">
-                                    <Link href={`/policy/${policy.id}`} passHref>
-                                        <Button variant="outline" size="sm">
-                                            View
-                                            <ArrowRight className="ml-2 h-4 w-4"/>
-                                        </Button>
-                                    </Link>
-                                </TableCell>
-                            </TableRow>
-                        ))}
+                        {policies.map((policy: Policy) => {
+                            const acknowledgmentsForPolicy = db.acknowledgments.filter(a => a.policyId === policy.id).length;
+                            const status = `${acknowledgmentsForPolicy} / ${totalEmployees}`;
+                            return (
+                                <TableRow key={policy.id}>
+                                    <TableCell>
+                                        <div className="font-medium">{policy.title}</div>
+                                    </TableCell>
+                                    <TableCell className="hidden md:table-cell">{policy.version}</TableCell>
+                                    <TableCell className="hidden md:table-cell">{status}</TableCell>
+                                    <TableCell className="hidden sm:table-cell">{format(new Date(policy.effectiveDate), 'PPP')}</TableCell>
+                                    <TableCell className="text-right">
+                                        <Link href={`/policy/${policy.id}`} passHref>
+                                            <Button variant="outline" size="sm">
+                                                View
+                                                <ArrowRight className="ml-2 h-4 w-4"/>
+                                            </Button>
+                                        </Link>
+                                    </TableCell>
+                                </TableRow>
+                            );
+                        })}
                     </TableBody>
                 </Table>
             </CardContent>

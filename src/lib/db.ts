@@ -12,6 +12,7 @@ let policies: Policy[] = [
   {
     id: 'p1',
     title: 'Remote Work Policy',
+    version: '1.2',
     description: 'Guidelines for working outside the office.',
     content: `
 # Remote Work Policy
@@ -37,6 +38,7 @@ The company will provide necessary equipment, including a laptop and software. E
   {
     id: 'p2',
     title: 'Code of Conduct',
+    version: '2.0',
     description: 'Expected standards of behavior for all employees.',
     content: `
 # Employee Code of Conduct
@@ -61,6 +63,7 @@ All employees must comply with applicable laws and regulations.
   {
     id: 'p3',
     title: 'Paid Time Off (PTO) Policy',
+    version: '1.0',
     description: 'Details on vacation, sick leave, and personal days.',
     content: `
 # Paid Time Off (PTO) Policy

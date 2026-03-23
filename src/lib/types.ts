@@ -8,6 +8,7 @@ export interface User {
 export interface Policy {
   id: string;
   title: string;
+  version: string;
   description: string;
   content: string;
   effectiveDate: string; 
