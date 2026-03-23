@@ -130,6 +130,7 @@ export default function LoginPage() {
                           onClick={() => setShowPassword(!showPassword)}
                           className="absolute inset-y-0 right-0 flex items-center pr-3 text-muted-foreground hover:text-foreground"
                           aria-label={showPassword ? "Hide password" : "Show password"}
+                          suppressHydrationWarning
                         >
                           {showPassword ? (
                             <EyeOff className="h-5 w-5" />
