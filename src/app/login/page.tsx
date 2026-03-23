@@ -23,9 +23,10 @@ import {
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Loader2, DraftingCompass } from 'lucide-react';
+import { Loader2 } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
+import { Logo } from '@/components/ui/logo';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -74,7 +75,7 @@ export default function LoginPage() {
     <div className="flex min-h-screen flex-col items-center justify-center p-4">
       <div className="mb-8 flex flex-col items-center text-center">
         <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
-            <DraftingCompass className="h-8 w-8 text-primary" />
+            <Logo className="h-8 w-8 text-primary" />
         </div>
         <h1 className="text-3xl font-bold text-foreground">CompliTrack HR</h1>
         <p className="text-muted-foreground">by Nickelfox Technologies</p>
@@ -123,7 +124,7 @@ export default function LoginPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign In
               </Button>
@@ -132,8 +133,8 @@ export default function LoginPage() {
           <div className="mt-4 text-center text-sm">
             <p className="text-muted-foreground">Demo Accounts:</p>
             <div className="mt-2 flex justify-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')}>HR User</Button>
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')}>Employee User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')} suppressHydrationWarning>HR User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')} suppressHydrationWarning>Employee User</Button>
             </div>
           </div>
         </CardContent>
