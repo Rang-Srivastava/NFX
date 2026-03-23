@@ -86,6 +86,9 @@ export default function LoginPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
+          <datalist id="email-suggestions">
+            <option value="xtz@nickelfox.com" />
+          </datalist>
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
               <FormField
@@ -95,7 +98,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} />
+                      <Input placeholder="name@example.com" {...field} list="email-suggestions" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -124,7 +127,7 @@ export default function LoginPage() {
             <p className="text-muted-foreground">Demo Accounts:</p>
             <div className="mt-2 flex justify-center gap-2">
                 <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')}>HR User</Button>
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('employee@compli.track')}>Employee User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')}>Employee User</Button>
             </div>
           </div>
         </CardContent>

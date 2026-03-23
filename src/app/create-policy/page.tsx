@@ -16,13 +16,13 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Textarea } from '@/components/ui/textarea';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { CalendarIcon, Loader2, Sparkles } from 'lucide-react';
+import { CalendarIcon, Loader2, Sparkles, Upload } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Calendar } from '@/components/ui/calendar';
 import { format, formatISO } from 'date-fns';
 import { useRouter } from 'next/navigation';
 import { useToast } from '@/hooks/use-toast';
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { db } from '@/lib/db';
 import { generatePolicyDraft } from '@/ai/flows/generate-policy-draft-flow';
 import { Separator } from '@/components/ui/separator';
@@ -40,6 +40,7 @@ export default function CreatePolicyPage() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
 
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -50,6 +51,40 @@ export default function CreatePolicyPage() {
       aiKeywords: '',
     },
   });
+
+  const handleFileSelect = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (file) {
+      if (file.size > 5 * 1024 * 1024) { // 5MB limit
+        toast({
+          variant: 'destructive',
+          title: 'File too large',
+          description: 'Please upload a file smaller than 5MB.',
+        });
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const text = e.target?.result as string;
+        form.setValue('content', text, { shouldValidate: true });
+        toast({
+          title: 'File Uploaded',
+          description: 'The policy content has been populated from the file.',
+        });
+      };
+      reader.onerror = () => {
+        toast({
+          variant: 'destructive',
+          title: 'Upload Failed',
+          description: 'Could not read the file. Please try again.',
+        });
+      };
+      reader.readAsText(file);
+    }
+    if (event.target) {
+      event.target.value = '';
+    }
+  };
 
   async function handleGenerateDraft() {
     const keywords = form.getValues('aiKeywords');
@@ -175,16 +210,25 @@ export default function CreatePolicyPage() {
               </div>
 
               <div className="md:col-span-1 space-y-4 rounded-lg bg-secondary/50 p-6">
-                <h3 className="font-semibold text-lg flex items-center"><Sparkles className="mr-2 h-5 w-5 text-primary" /> Policy Draft Assistant</h3>
+                <h3 className="font-semibold text-lg flex items-center"><Sparkles className="mr-2 h-5 w-5 text-primary" /> Policy Assistant</h3>
                 <p className="text-sm text-muted-foreground">
-                  Can't find the right words? Generate a draft using AI.
+                  Need to start from an existing document? Upload it here. Or, generate a new draft using AI.
                 </p>
+
+                <input type="file" ref={fileInputRef} onChange={handleFileSelect} accept=".txt,.md,.html,text/plain" style={{ display: 'none' }} />
+                <Button type="button" variant="outline" onClick={() => fileInputRef.current?.click()} className="w-full">
+                  <Upload className="mr-2 h-4 w-4" />
+                  Upload Policy File
+                </Button>
+                
+                <Separator/>
+
                 <FormField
                   control={form.control}
                   name="aiKeywords"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Keywords</FormLabel>
+                      <FormLabel>Keywords for AI</FormLabel>
                       <FormControl>
                         <Input placeholder="e.g., social media usage, ethics" {...field} />
                       </FormControl>

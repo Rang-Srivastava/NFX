@@ -3,7 +3,7 @@ import { formatISO } from 'date-fns';
 
 let users: User[] = [
   { id: '1', email: 'hr@compli.track', name: 'Alex HR', role: 'HR' },
-  { id: '2', email: 'employee@compli.track', name: 'Casey Employee', role: 'Employee' },
+  { id: '2', email: 'xtz@nickelfox.com', name: 'Nickel Fox', role: 'Employee' },
   { id: '3', email: 'manager@compli.track', name: 'Taylor Manager', role: 'Employee' },
   { id: '4', email: 'dev@compli.track', name: 'Jordan Developer', role: 'Employee' },
 ];
