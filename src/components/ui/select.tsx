@@ -22,6 +22,7 @@ const SelectTrigger = React.forwardRef<
       "flex h-10 w-full items-center justify-between rounded-none border-b-2 border-input bg-transparent px-1 py-2 text-sm focus:outline-none focus:border-destructive disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
       className
     )}
+    suppressHydrationWarning
     {...props}
   >
     {children}

@@ -7,10 +7,11 @@ const Textarea = React.forwardRef<HTMLTextAreaElement, React.ComponentProps<'tex
     return (
       <textarea
         className={cn(
-          'flex min-h-[80px] w-full rounded-none border border-input bg-transparent px-3 py-2 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-2 focus-visible:border-destructive disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
+          'flex min-h-[80px] w-full rounded-none border-b-2 border-input bg-transparent px-1 py-2 text-base placeholder:text-muted-foreground focus-visible:outline-none focus-visible:border-destructive disabled:cursor-not-allowed disabled:opacity-50 md:text-sm',
           className
         )}
         ref={ref}
+        suppressHydrationWarning
         {...props}
       />
     );
