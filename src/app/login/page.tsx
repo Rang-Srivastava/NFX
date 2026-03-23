@@ -23,7 +23,7 @@ import {
 import { useAuth } from '@/hooks/use-auth';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
-import { Loader2, Eye, EyeOff } from 'lucide-react';
+import { Loader2, Eye, EyeOff, User, UserCog } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import Link from 'next/link';
 import { Logo } from '@/components/ui/logo';
@@ -143,7 +143,7 @@ export default function LoginPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
+              <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign In
               </Button>
@@ -155,12 +155,25 @@ export default function LoginPage() {
               Create one
             </Link>
           </div>
-          <div className="mt-4 text-center text-sm">
-            <p className="text-muted-foreground">Demo Accounts:</p>
-            <div className="mt-2 flex justify-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')} suppressHydrationWarning>HR User</Button>
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')} suppressHydrationWarning>Employee User</Button>
+          <div className="relative mt-6">
+            <div className="absolute inset-0 flex items-center">
+                <span className="w-full border-t" />
             </div>
+            <div className="relative flex justify-center text-xs uppercase">
+                <span className="bg-background px-2 text-muted-foreground">
+                Or use a demo account
+                </span>
+            </div>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-4">
+              <Button variant="outline" onClick={() => setDemoCredentials('hr@compli.track')}>
+                  <UserCog className="mr-2 h-4 w-4" />
+                  HR User
+              </Button>
+              <Button variant="outline" onClick={() => setDemoCredentials('xtz@nickelfox.com')}>
+                  <User className="mr-2 h-4 w-4" />
+                  Employee
+              </Button>
           </div>
         </CardContent>
       </Card>
