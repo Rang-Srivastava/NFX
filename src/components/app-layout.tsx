@@ -1,6 +1,6 @@
 'use client';
 import { useAuth } from '@/hooks/use-auth';
-import { LogOut, User as UserIcon } from 'lucide-react';
+import { LogOut, User as UserIcon, Bell } from 'lucide-react';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -23,6 +23,9 @@ import {
 } from '@/components/ui/sidebar';
 import { MainNav } from './main-nav';
 import { Logo } from './ui/logo';
+import { db } from '@/lib/db';
+import { Policy } from '@/lib/types';
+import { Badge } from './ui/badge';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   const { user, logout } = useAuth();
@@ -35,6 +38,13 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     }
     return names[0]?.[0] || '';
   };
+
+  const pendingPolicies: Policy[] = user && user.role === 'Employee'
+    ? db.policies.filter(policy => 
+        !db.acknowledgments.some(ack => ack.userId === user.id && ack.policyId === policy.id)
+      )
+    : [];
+  const pendingCount = pendingPolicies.length;
 
   return (
     <SidebarProvider>
@@ -64,6 +74,45 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
             <div className="ml-auto flex items-center gap-4">
               <Logo />
               {user && (
+                <>
+                {user.role === 'Employee' && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="ghost" size="icon" className="rounded-full relative">
+                        <Bell className="h-5 w-5" />
+                        {pendingCount > 0 && (
+                          <Badge variant="destructive" className="absolute top-0 right-0 flex h-4 w-4 items-center justify-center rounded-full p-1 text-xs">
+                            {pendingCount}
+                          </Badge>
+                        )}
+                        <span className="sr-only">Notifications</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" className="w-[300px]">
+                      <DropdownMenuLabel>Pending Policies</DropdownMenuLabel>
+                      <DropdownMenuSeparator />
+                      {pendingCount > 0 ? (
+                        pendingPolicies.map((policy) => (
+                          <Link href={`/policy/${policy.id}`} key={policy.id} passHref>
+                            <DropdownMenuItem className="cursor-pointer">
+                              <div>
+                                <p className="font-semibold">{policy.title}</p>
+                                <p className="text-xs text-muted-foreground">
+                                  Click to review and acknowledge.
+                                </p>
+                              </div>
+                            </DropdownMenuItem>
+                          </Link>
+                        ))
+                      ) : (
+                        <p className="p-4 text-center text-sm text-muted-foreground">
+                          No pending acknowledgements.
+                        </p>
+                      )}
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+                
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="secondary" size="icon" className="rounded-full">
@@ -95,6 +144,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                     </DropdownMenuItem>
                   </DropdownMenuContent>
                 </DropdownMenu>
+                </>
               )}
             </div>
           </div>
