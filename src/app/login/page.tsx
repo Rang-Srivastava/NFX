@@ -77,7 +77,7 @@ export default function LoginPage() {
             <DraftingCompass className="h-8 w-8 text-primary" />
         </div>
         <h1 className="text-3xl font-bold text-foreground">CompliTrack HR</h1>
-        <p className="text-muted-foreground">Streamline Your HR Compliance</p>
+        <p className="text-muted-foreground">by Nickelfox Technologies</p>
       </div>
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader>
@@ -99,7 +99,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} list="email-suggestions" suppressHydrationWarning />
+                      <Input placeholder="name@example.com" {...field} list="email-suggestions" />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -117,13 +117,13 @@ export default function LoginPage() {
                       </Link>
                     </div>
                     <FormControl>
-                      <Input type="password" {...field} suppressHydrationWarning />
+                      <Input type="password" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
+              <Button type="submit" className="w-full" disabled={isLoading}>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign In
               </Button>
@@ -132,8 +132,8 @@ export default function LoginPage() {
           <div className="mt-4 text-center text-sm">
             <p className="text-muted-foreground">Demo Accounts:</p>
             <div className="mt-2 flex justify-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')} suppressHydrationWarning>HR User</Button>
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')} suppressHydrationWarning>Employee User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')}>HR User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')}>Employee User</Button>
             </div>
           </div>
         </CardContent>

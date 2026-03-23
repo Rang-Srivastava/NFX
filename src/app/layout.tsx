@@ -5,7 +5,7 @@ import { AuthProvider } from "@/components/auth-provider";
 
 export const metadata: Metadata = {
   title: 'CompliTrack HR',
-  description: 'Streamline Your HR Compliance',
+  description: 'by Nickelfox Technologies',
 };
 
 export default function RootLayout({

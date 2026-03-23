@@ -39,9 +39,14 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
     <SidebarProvider>
       <Sidebar>
         <SidebarHeader>
-          <Link href="/" className="flex items-center gap-2 text-lg font-semibold md:text-base">
+          <Link href="/" className="flex items-center gap-2 md:text-base">
             <DraftingCompass className="h-6 w-6 text-primary" />
-            <span className="duration-200 group-data-[collapsible=icon]:opacity-0">CompliTrack HR</span>
+            <div className="flex flex-col items-start duration-200 group-data-[collapsible=icon]:opacity-0">
+              <span className="text-lg font-semibold">CompliTrack HR</span>
+              <span className="text-xs font-normal text-muted-foreground -mt-1">
+                by Nickelfox Technologies
+              </span>
+            </div>
           </Link>
         </SidebarHeader>
         <SidebarContent>

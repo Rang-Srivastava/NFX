@@ -63,7 +63,7 @@ export default function ForgotPasswordPage() {
             <DraftingCompass className="h-8 w-8 text-primary" />
         </div>
         <h1 className="text-3xl font-bold text-foreground">CompliTrack HR</h1>
-        <p className="text-muted-foreground">Streamline Your HR Compliance</p>
+        <p className="text-muted-foreground">by Nickelfox Technologies</p>
       </div>
       <Card className="w-full max-w-sm shadow-lg">
         <CardHeader>
@@ -82,7 +82,7 @@ export default function ForgotPasswordPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} suppressHydrationWarning />
+                      <Input placeholder="name@example.com" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
