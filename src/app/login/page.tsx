@@ -25,6 +25,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { Loader2, DraftingCompass } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
+import Link from 'next/link';
 
 const formSchema = z.object({
   email: z.string().email({ message: 'Please enter a valid email.' }),
@@ -98,7 +99,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="name@example.com" {...field} list="email-suggestions" />
+                      <Input placeholder="name@example.com" {...field} list="email-suggestions" suppressHydrationWarning />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -109,15 +110,20 @@ export default function LoginPage() {
                 name="password"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Password</FormLabel>
+                    <div className="flex items-center justify-between">
+                      <FormLabel>Password</FormLabel>
+                      <Link href="#" className="text-sm text-muted-foreground hover:text-primary">
+                        Forgot Password?
+                      </Link>
+                    </div>
                     <FormControl>
-                      <Input type="password" {...field} />
+                      <Input type="password" {...field} suppressHydrationWarning />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full" disabled={isLoading}>
+              <Button type="submit" className="w-full" disabled={isLoading} suppressHydrationWarning>
                 {isLoading && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
                 Sign In
               </Button>
@@ -126,8 +132,8 @@ export default function LoginPage() {
           <div className="mt-4 text-center text-sm">
             <p className="text-muted-foreground">Demo Accounts:</p>
             <div className="mt-2 flex justify-center gap-2">
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')}>HR User</Button>
-                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')}>Employee User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('hr@compli.track')} suppressHydrationWarning>HR User</Button>
+                <Button variant="outline" size="sm" onClick={() => setDemoCredentials('xtz@nickelfox.com')} suppressHydrationWarning>Employee User</Button>
             </div>
           </div>
         </CardContent>
